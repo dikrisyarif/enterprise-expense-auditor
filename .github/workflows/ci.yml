@@ -1,0 +1,30 @@
+name: CI - Enterprise Expense Auditor
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  api-and-policy-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run TypeScript Typecheck
+        run: npm run typecheck
+
+      - name: Run Policy Engine, Deduplication & GL Mapping Tests
+        run: npm test

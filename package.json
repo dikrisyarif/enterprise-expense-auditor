@@ -1,0 +1,14 @@
+{
+  "name": "enterprise-expense-auditor",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=@auditor/api run dev",
+    "test": "npm --workspace=@auditor/api run test",
+    "typecheck": "npm --workspace=@auditor/shared run typecheck && npm --workspace=@auditor/api run typecheck",
+    "dev:mobile": "npm --workspace=@auditor/mobile run start"
+  }
+}
